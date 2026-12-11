@@ -31,4 +31,15 @@ export class PoisService {
     remove(id: number) {
         return this.db.pOI.delete({ where: { id } })
     }
+
+    favorite(id: number, userId: number) {
+        return this.db.pOI.update({
+            where: { id },
+            data: {
+                likedBy: {
+                    connect: { id: userId }
+                }
+            }
+        });
+    }
 }

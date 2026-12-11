@@ -2,6 +2,11 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { PoisService } from './pois.service.js';
 import { CreatePoisDto } from './dto/create-pois.dto.js';
 import { UpdatePoisDto } from './dto/update-pois.dto.js';
+import { IsInt } from 'class-validator';
+
+class FavoriteDto {
+    @IsInt() userId: number;
+}
 
 @Controller('pois')
 export class PoisController {
@@ -31,4 +36,9 @@ export class PoisController {
   remove(@Param('id') id: string) {
     return this.poisService.remove(+id);
   }
+
+    @Post(':id/favorite')
+    favorite(@Param('id') id: string, @Body() favoriteDto: FavoriteDto) {
+        return this.poisService.favorite(+id, favoriteDto.userId);
+    }
 }
