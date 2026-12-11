@@ -22,7 +22,7 @@ model Town {
 
 model POIType {
   id Int @id @default(autoincrement())
-  name String
+  type String
   idkWhatToNameThis POI[]
 }
 

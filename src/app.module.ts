@@ -2,9 +2,11 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
+import { TownsModule } from './towns/towns.module.js';
+import { PoitypesModule } from './poitypes/poitypes.module.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true })],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), TownsModule, PoitypesModule],
   controllers: [AppController],
   providers: [AppService],
 })
